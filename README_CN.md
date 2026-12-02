@@ -89,6 +89,16 @@ docker-compose -f scan-docker-compose.yml up -d
 ## 交流
 联系方式见下方
 
+## Agent skills
+
+本仓库提供面向多 Agent 的 skills 市场，用于安装 ScopeSentry，并在授权范围内执行子域名、端口、资产测绘与漏洞扫描等工作流。入口：[`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json)（插件目录 [`plugins/scopesentry/`](plugins/scopesentry/)）。
+
+```sh
+# 将本仓库添加为 marketplace，然后安装 scopesentry@scopesentry
+```
+
+Claude Code / Codex 等也可注册同一 marketplace 并安装 `scopesentry@scopesentry`。说明见 [`plugins/scopesentry/README.md`](plugins/scopesentry/README.md)。
+
 ## 赞助 && 合作
 如果项目对您有帮助，赞助作者一杯咖啡吧~
 

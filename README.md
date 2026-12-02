@@ -90,6 +90,15 @@ Discord:
 
 [https://discord.gg/agsYdAyN](https://discord.gg/agsYdAyN)
 
+## Agent skills
+
+This repository ships an agent-agnostic skills marketplace for installing ScopeSentry and running authorized subdomain, port, asset-mapping, and vulnerability-scan workflows. Primary entry: [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) (plugin at [`plugins/scopesentry/`](plugins/scopesentry/)).
+
+```sh
+# Add this repository as a marketplace, then install scopesentry@scopesentry
+```
+
+Hosts that use Claude Code or Codex can register the same marketplace and install `scopesentry@scopesentry` with their plugin commands. Details: [`plugins/scopesentry/README.md`](plugins/scopesentry/README.md).
 
 ## Screenshots
 
