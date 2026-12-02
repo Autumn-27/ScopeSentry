@@ -1,0 +1,47 @@
+{
+  "name": "scopesentry",
+  "version": "0.1.0",
+  "description": "Install ScopeSentry and run authorized asset mapping, subdomain, port, and vulnerability scan workflows via Docker Compose, REST API, and the instance MCP endpoint.",
+  "author": {
+    "name": "Autumn-27",
+    "url": "https://github.com/Autumn-27"
+  },
+  "homepage": "https://www.scope-sentry.top/",
+  "repository": "https://github.com/Autumn-27/ScopeSentry",
+  "license": "AGPL-3.0",
+  "keywords": [
+    "scopesentry",
+    "asset-mapping",
+    "subdomain",
+    "port-scan",
+    "vulnerability-scan",
+    "security",
+    "docker",
+    "mcp",
+    "agent-skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "ScopeSentry",
+    "shortDescription": "Distributed cyber asset mapping platform",
+    "longDescription": "ScopeSentry is an open-source cyberspace mapping platform with subdomain enumeration, port scanning, asset identification, directory scanning, vulnerability scanning, sensitive-information detection, crawlers, and page monitoring. Multiple scan nodes can share work through MongoDB and Redis.\n\nThis plugin teaches coding agents how to deploy the single-host Docker Compose stack, create API keys, drive scan templates and tasks (including the recommended two-phase root-domain workflow), query assets, and connect to a deployed instance MCP endpoint at /mcp. Skills are grounded in this repository's README, internal/mcp tools, and internal/constants plugin modules.\n\nUse only against systems you own or are explicitly authorized to assess. Official site: https://www.scope-sentry.top/. Community: Discord.",
+    "developerName": "Autumn-27",
+    "category": "Coding",
+    "capabilities": [
+      "Deploy with Docker Compose",
+      "Create scan templates and tasks",
+      "Run subdomain, port, asset, and vuln workflows",
+      "Query assets via API or MCP"
+    ],
+    "websiteURL": "https://www.scope-sentry.top/",
+    "supportURL": "https://discord.gg/GWVwSBBm48",
+    "brandColor": "#009688",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/logo.png",
+    "defaultPrompt": [
+      "Deploy ScopeSentry locally with single-host-deployment.yml",
+      "Create a two-phase subdomain then port/asset scan for an authorized root domain",
+      "List high-severity vulnerabilities for a project via MCP"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "scopesentry",
+  "description": "Agent skills for installing ScopeSentry and running authorized security scan workflows",
+  "owner": {
+    "name": "Autumn-27",
+    "url": "https://github.com/Autumn-27"
+  },
+  "plugins": [
+    {
+      "name": "scopesentry",
+      "displayName": "ScopeSentry",
+      "source": "./plugins/scopesentry",
+      "description": "Install ScopeSentry and run authorized asset mapping, subdomain enumeration, port scanning, and vulnerability scanning via Docker Compose, the REST API, and the instance MCP endpoint.",
+      "author": {
+        "name": "Autumn-27",
+        "url": "https://github.com/Autumn-27"
+      },
+      "homepage": "https://www.scope-sentry.top/",
+      "repository": "https://github.com/Autumn-27/ScopeSentry",
+      "license": "AGPL-3.0",
+      "category": "development",
+      "keywords": [
+        "scopesentry",
+        "asset-mapping",
+        "subdomain",
+        "port-scan",
+        "vulnerability-scan",
+        "security",
+        "docker",
+        "mcp",
+        "agent-skills"
+      ]
+    }
+  ]
+}
