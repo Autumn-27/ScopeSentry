@@ -8,6 +8,7 @@
 package helper
 
 import (
+	"bytes"
 	"fmt"
 	"net"
 	"regexp"
@@ -20,6 +21,16 @@ func GenerateIPRange(startIP, endIP string) ([]string, error) {
 	end := net.ParseIP(endIP)
 	if start == nil || end == nil {
 		return nil, fmt.Errorf("invalid IP range")
+	}
+
+	// NextIP only advances IPv4 addresses, so IPv6 ranges would loop forever.
+	start = start.To4()
+	end = end.To4()
+	if start == nil || end == nil {
+		return nil, fmt.Errorf("only IPv4 ranges are supported")
+	}
+	if bytes.Compare(start, end) > 0 {
+		return nil, fmt.Errorf("start IP must not be greater than end IP")
 	}
 
 	var ipList []string
