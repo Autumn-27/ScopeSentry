@@ -1,3 +1,5 @@
+//go:build ignore
+
 // examples----------------------------------
 // @file      : basic_usage.go
 // @author    : Autumn
