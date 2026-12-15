@@ -278,6 +278,10 @@ func (s *service) GetAssetByID(ctx *gin.Context, id string) (*models.Asset, erro
 	if err != nil {
 		return nil, err
 	}
+	// 仓库层在文档不存在时返回 (nil, nil)，此处必须判空，否则调用方会空指针崩溃
+	if assetByID == nil {
+		return nil, nil
+	}
 	httpBody, err := s.assetRepo.FindBodyByHash(context.Background(), assetByID.ResponseBodyHash)
 	if err != nil {
 		return nil, err
