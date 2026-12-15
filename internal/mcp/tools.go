@@ -79,87 +79,87 @@ func registerTools(server *mcp.Server) {
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "list_projects",
 		Description: "获取按标签分组的项目列表",
-	}, listProjects)
+	}, safeTool(listProjects))
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "list_projects_data",
 		Description: "分页获取项目列表，支持搜索",
-	}, listProjectsData)
+	}, safeTool(listProjectsData))
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "get_project",
 		Description: "根据项目 ID 获取项目详情",
-	}, getProject)
+	}, safeTool(getProject))
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "create_project",
 		Description: "创建新项目。必填 name 和有效 target，可选 tag、template、node 等。名称已存在且 target 整理后仍有目标时，只替换该项目的资产范围。",
-	}, createProject)
+	}, safeTool(createProject))
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "list_tasks",
 		Description: "分页获取扫描任务列表",
-	}, listTasks)
+	}, safeTool(listTasks))
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "get_task",
 		Description: "根据任务 ID 获取任务详情",
-	}, getTask)
+	}, safeTool(getTask))
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "list_scan_templates",
 		Description: "分页获取扫描模板列表",
-	}, listScanTemplates)
+	}, safeTool(listScanTemplates))
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "get_scan_template",
 		Description: "根据模板 ID 获取扫描模板详情",
-	}, getScanTemplate)
+	}, safeTool(getScanTemplate))
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "list_plugin_modules",
 		Description: "获取扫描模板的全部模块名（流水线阶段）。扫描模板由这些模块构成，每个模块下挂载若干插件。",
-	}, listPluginModules)
+	}, safeTool(listPluginModules))
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "list_plugins",
 		Description: "获取可用扫描插件，可按 module 过滤。返回每个插件的 hash、name、module、默认 parameter。创建扫描模板时，模块字段引用的就是插件 hash。",
-	}, listPlugins)
+	}, safeTool(listPlugins))
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "create_scan_template",
 		Description: createScanTemplateToolDesc,
-	}, createScanTemplate)
+	}, safeTool(createScanTemplate))
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "create_scan_task",
 		Description: createScanTaskToolDesc,
-	}, createScanTask)
+	}, safeTool(createScanTask))
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "list_assets",
 		Description: listAssetsToolDesc,
-	}, listAssets)
+	}, safeTool(listAssets))
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "count_assets",
 		Description: countAssetsToolDesc,
-	}, countAssets)
+	}, safeTool(countAssets))
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "get_asset_detail",
 		Description: "获取资产详情，asset_type 支持 asset 或 vulnerability",
-	}, getAssetDetail)
+	}, safeTool(getAssetDetail))
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "add_asset_tag",
 		Description: "为资产添加标签",
-	}, addAssetTag)
+	}, safeTool(addAssetTag))
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "list_nodes",
 		Description: "获取扫描节点列表，online_only=true 时仅返回在线节点",
-	}, listNodes)
+	}, safeTool(listNodes))
 }
 
 type listProjectsDataInput struct {
